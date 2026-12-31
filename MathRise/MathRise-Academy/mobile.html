@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MathRise Academy | Mathematics Coaching</title>
+<meta name="description" content="Live online mathematics coaching for SSC Class 10 and Intermediate students. Small batches, concept-first teaching and free demo class.">
+<meta name="theme-color" content="#FBFAF6">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2">
+<link rel="stylesheet" href="css/register.css?v=2">
+<style>
+/* =========================================================
+   MathRise Academy — Premium Light Redesign v3
+   Palette: warm ivory paper · deep navy ink · royal blue
+   brand · teal support · warm amber CTA · gold accents
+   ========================================================= */
+:root {
+  /* Backgrounds */
+  --paper: #FBFAF6;
+  --surface: #FFFFFF;
+  --mist: #F5F2EA;
+  --tint-blue: #EEF3FB;
+  --tint-teal: #ECF5F2;
+  --tint-warm: #FBF3E4;
+  --navy-tint: #F0F3F9;
+
+  /* Ink */
+  --navy: #1E2B44;
+  --ink: #2A3A55;
+  --muted: #66758C;
+  --faint: #97A4B8;
+
+  /* Brand & accents */
+  --brand: #2A5CB8;
+  --brand-deep: #1D448F;
+  --teal: #2F8F85;
+  --teal-deep: #257067;
+  --cta: #F07C24;
+  --cta-deep: #E0641A;
+  --gold: #C9A227;
+
+  /* Lines & shadows */
+  --line: #E9E3D5;
+  --line-soft: #F1EDE2;
+  --shadow-card: 0 2px 6px rgba(30, 43, 68, 0.04), 0 14px 34px rgba(30, 43, 68, 0.06);
+  --shadow-lift: 0 6px 14px rgba(30, 43, 68, 0.07), 0 24px 48px rgba(30, 43, 68, 0.10);
+
+  /* Radii */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #EFECE3;
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
+
+/* ---------- Mobile shell ---------- */
+.mobile-site {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--paper);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  box-shadow: 0 0 80px rgba(30, 43, 68, 0.10);
+}
+
+/* ---------- Header ---------- */
+.m-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  background: rgba(251, 250, 246, 0.9);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.m-logo { display: flex; align-items: center; min-width: 0; flex-shrink: 1; }
+.m-logo img {
+  width: 158px;
+  height: 44px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.m-header .cta-header {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--cta) 0%, var(--cta-deep) 100%);
+  border-radius: 999px;
+  box-shadow: 0 5px 16px rgba(240, 124, 36, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.m-header .cta-header:active { transform: scale(0.96); }
+
+/* ---------- Hero ---------- */
+.m-hero {
+  position: relative;
+  padding: 38px 22px 34px;
+  background:
+    radial-gradient(420px 300px at 110% -8%, rgba(42, 92, 184, 0.09) 0%, transparent 65%),
+    radial-gradient(340px 260px at -12% 30%, rgba(47, 143, 133, 0.10) 0%, transparent 65%),
+    radial-gradient(260px 200px at 85% 105%, rgba(240, 124, 36, 0.07) 0%, transparent 70%),
+    var(--paper);
+  overflow: hidden;
+}
+
+.m-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(30, 43, 68, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 55%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 55%);
+  pointer-events: none;
+}
+
+.m-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--surface);
+  color: var(--teal-deep);
+  border: 1px solid #D9E8E4;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(47, 143, 133, 0.10);
+}
+
+.m-eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px rgba(47, 143, 133, 0.18);
+  flex-shrink: 0;
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(47, 143, 133, 0.18); }
+  50% { box-shadow: 0 0 0 5px rgba(47, 143, 133, 0.10); }
+}
+
+.m-hero h1 {
+  position: relative;
+  margin: 20px 0 14px;
+  font-size: clamp(33px, 8.8vw, 44px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+}
+
+.m-hero h1 .accent {
+  color: var(--brand);
+  background: linear-gradient(180deg, transparent 62%, rgba(201, 162, 39, 0.32) 62%, rgba(201, 162, 39, 0.32) 92%, transparent 92%);
+  padding: 0 2px;
+  margin-left: -2px;
+}
+
+.m-lead {
+  position: relative;
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 350px;
+}
+
+.m-cta-row { position: relative; display: flex; flex-direction: column; gap: 12px; }
+
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--cta) 0%, var(--cta-deep) 100%);
+  border: none;
+  border-radius: var(--r-md);
+  box-shadow: 0 8px 22px rgba(240, 124, 36, 0.35), inset 0 1px 0 rgba(255,255,255,0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 0.7s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after { background-position: -120% 0; }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brand-deep);
+}
+
+.m-proof {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.m-proof-card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  padding: 15px 8px 13px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.m-proof-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--teal));
+  opacity: 0.85;
+}
+
+.m-proof-card:nth-child(2)::before { background: linear-gradient(90deg, var(--teal), var(--gold)); }
+.m-proof-card:nth-child(3)::before { background: linear-gradient(90deg, var(--gold), var(--cta)); }
+
+.m-proof-card .val {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 3px;
+  letter-spacing: -0.02em;
+}
+
+.m-proof-card .lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--faint);
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Sections shared ---------- */
+.m-section { padding: 46px 22px; background: var(--surface); }
+.m-section.alt { background: var(--mist); }
+
+.m-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 10px;
+}
+
+.m-kicker::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--cta));
+}
+
+.m-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 6.6vw, 29px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--navy);
+}
+
+.m-section .intro {
+  margin: 0 0 26px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ---------- Programs ---------- */
+.m-programs { display: grid; gap: 12px; }
+
+.m-program {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.m-program::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--brand), var(--teal));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.m-program:active { transform: scale(0.99); }
+
+.m-program .icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--tint-blue) 0%, #E3ECF9 100%);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(42, 92, 184, 0.10);
+}
+
+.m-program:nth-child(2) .icon { background: linear-gradient(145deg, var(--tint-teal) 0%, #DFEEEA 100%); color: var(--teal-deep); box-shadow: inset 0 0 0 1px rgba(47,143,133,0.12); }
+.m-program:nth-child(3) .icon { background: linear-gradient(145deg, var(--tint-warm) 0%, #F7E9CF 100%); color: #B07812; box-shadow: inset 0 0 0 1px rgba(201,162,39,0.18); }
+.m-program:nth-child(4) .icon { background: linear-gradient(145deg, #FDECE0 0%, #F9DFC9 100%); color: var(--cta-deep); box-shadow: inset 0 0 0 1px rgba(240,124,36,0.16); }
+
+.m-program h3 {
+  margin: 2px 0 6px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.m-program p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.m-program .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+/* ---------- Teaching approach ---------- */
+.m-teaching { display: grid; gap: 0; position: relative; }
+
+.m-teaching::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--brand), var(--teal), var(--gold));
+  opacity: 0.3;
+  border-radius: 2px;
+}
+
+.m-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 15px 0;
+  position: relative;
+}
+
+.m-step .num {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: var(--shadow-card);
+  z-index: 1;
+}
+
+.m-step:nth-child(2) .num { color: var(--teal-deep); }
+.m-step:nth-child(3) .num { color: #B07812; }
+.m-step:nth-child(4) .num { color: var(--cta-deep); }
+
+.m-step .content h3 {
+  margin: 4px 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.m-step .content p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Achievements ---------- */
+.m-ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.m-rank {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 24px 14px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.m-rank::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), #E4C86B, var(--gold));
+}
+
+.m-rank::after {
+  content: "";
+  position: absolute;
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  right: -55px; bottom: -60px;
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.m-rank .big {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, #A8841B 0%, var(--gold) 55%, #E4C86B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--gold);
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.m-rank h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+.m-rank p { margin: 0; font-size: 11.5px; color: var(--faint); line-height: 1.4; }
+
+.m-assure {
+  margin-top: 16px;
+  padding: 18px 18px;
+  background: var(--tint-teal);
+  border: 1px solid #D5E8E3;
+  border-radius: var(--r-lg);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #3E625D;
+  position: relative;
+  overflow: hidden;
+}
+
+.m-assure::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--teal), var(--teal-deep));
+}
+
+.m-assure strong {
+  display: block;
+  font-weight: 800;
+  color: var(--teal-deep);
+  margin-bottom: 3px;
+}
+
+/* ---------- Demo CTA section ---------- */
+.m-demo {
+  position: relative;
+  margin: 10px 18px 34px;
+  padding: 34px 24px 30px;
+  background:
+    radial-gradient(300px 200px at 105% -10%, rgba(201, 162, 39, 0.22) 0%, transparent 60%),
+    radial-gradient(260px 200px at -10% 110%, rgba(47, 143, 133, 0.25) 0%, transparent 60%),
+    linear-gradient(150deg, #22345A 0%, var(--navy) 55%, #17233A 100%);
+  border-radius: var(--r-xl);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(23, 35, 58, 0.35);
+}
+
+.m-demo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 60%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 60%);
+  pointer-events: none;
+}
+
+.m-demo h2 {
+  position: relative;
+  margin: 0 0 10px;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.m-demo p {
+  position: relative;
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.m-demo .btn-primary {
+  position: relative;
+  background: linear-gradient(135deg, #F8913E 0%, var(--cta-deep) 100%);
+  box-shadow: 0 10px 26px rgba(240, 124, 36, 0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* ---------- Footer ---------- */
+.m-footer {
+  text-align: center;
+  padding: 34px 22px 112px;
+  background: var(--mist);
+  border-top: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--faint);
+}
+
+.m-footer .brand {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.m-footer .tagline { color: var(--teal-deep); font-weight: 700; }
+
+/* ---------- Sticky bottom CTA ---------- */
+.m-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 35;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(251, 250, 246, 0.92);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-top: 1px solid var(--line);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.m-bottom a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--cta) 0%, var(--cta-deep) 100%);
+  border-radius: var(--r-md);
+  box-shadow: 0 8px 22px rgba(240, 124, 36, 0.4), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: transform 0.18s ease;
+}
+
+.m-bottom a:active { transform: scale(0.98); }
+
+/* =========================================================
+   REGISTRATION DIALOG — Premium light restyle
+   (all IDs, names, hooks preserved)
+   ========================================================= */
+dialog.reg {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(480px, 94vw);
+  width: 100%;
+  max-height: 92vh;
+  margin: auto auto 0;
+}
+
+dialog.reg::backdrop {
+  background: rgba(23, 35, 58, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.reg-shell {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-radius: 26px 26px 0 0 !important;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -20px 60px rgba(23, 35, 58, 0.35);
+}
+
+.reg-head {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--line-soft) !important;
+  padding: 20px 20px 14px !important;
+  position: relative;
+  text-align: center;
+}
+
+.reg-head img {
+  display: block;
+  width: min(200px, 62%);
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 6px;
+}
+
+.reg-head p,
+.reg-body,
+.reg-progress { color: var(--ink) !important; }
+
+.reg-head #regTitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy) !important;
+  letter-spacing: -0.01em;
+}
+
+.reg-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--mist);
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.reg-x:active { background: var(--line); }
+
+.reg-progress {
+  padding: 14px 20px 12px !important;
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--line-soft) !important;
+}
+
+.reg-progress p {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted) !important;
+  letter-spacing: 0.03em;
+}
+
+.reg-progress p b { color: var(--brand); }
+
+.reg-progress .bar5 {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line-soft) !important;
+  overflow: hidden;
+}
+
+.reg-progress .bar5 i {
+  display: block;
+  height: 100%;
+  width: 20%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), var(--teal)) !important;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reg-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  padding: 20px !important;
+}
+
+/* Steps */
+.rstep h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+}
+
+.rstep .sub {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.closed-note {
+  background: var(--tint-warm);
+  border: 1px solid #F0E0BC;
+  color: #8A6A1C !important;
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+
+.preset {
+  background: var(--tint-blue);
+  border: 1px solid #D6E3F6;
+  color: var(--brand-deep) !important;
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+/* Fields */
+.field { margin: 0 0 16px; border: none; padding: 0; min-width: 0; }
+
+.field > label,
+.field legend {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 7px;
+  padding: 0;
+}
+
+.field .opt {
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.field input[type="text"],
+.field input[type="tel"],
+.field input[type="email"],
+.field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  font-size: 14.5px;
+  font-family: inherit;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+
+.field input:focus, .field textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(42, 92, 184, 0.12);
+}
+
+.field textarea { resize: vertical; min-height: 84px; }
+
+.err {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #C4432B;
+  min-height: 0;
+}
+
+.field.invalid input { border-color: #C4432B; }
+
+/* Pick pills */
+.picks { display: grid; gap: 9px; margin-top: 2px; }
+.picks.two { grid-template-columns: 1fr 1fr; }
+.picks.three { grid-template-columns: 1fr; }
+.picks.four { grid-template-columns: 1fr 1fr; }
+
+@media (min-width: 400px) { .picks.three { grid-template-columns: repeat(3, 1fr); } }
+
+.pick { position: relative; display: block; cursor: pointer; }
+
+.pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pick span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 12px 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  color: var(--ink);
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pick span b { font-weight: 700; font-size: 12.5px; color: var(--navy); line-height: 1.3; }
+.pick span small { font-size: 11px; color: var(--faint); line-height: 1.3; }
+
+.pick input:checked + span {
+  border-color: var(--brand);
+  background: var(--tint-blue);
+  box-shadow: 0 0 0 3px rgba(42, 92, 184, 0.12);
+}
+
+.pick input:focus-visible + span {
+  box-shadow: 0 0 0 4px rgba(42, 92, 184, 0.18);
+}
+
+/* Consent */
+.field[data-group="consent"] { margin-top: 4px; }
+
+.consent {
+  display: flex !important;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+  line-height: 1.55;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  accent-color: var(--brand);
+}
+
+/* Honeypot */
+.hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Dialog footer buttons */
+.reg-foot {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--surface);
+  border-top: 1px solid var(--line-soft);
+}
+
+.reg-foot .btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.reg-foot .btn:active { transform: scale(0.98); }
+
+.reg-foot .btn-outline {
+  flex: 0 0 34%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+
+.reg-foot .btn-primary {
+  flex: 1;
+  width: auto;
+  border: none;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+  box-shadow: 0 6px 18px rgba(42, 92, 184, 0.32), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Result states */
+.result {
+  padding: 36px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  background: var(--paper);
+}
+
+.result h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  margin: 16px 0 8px;
+}
+
+.result p { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0 0 8px; }
+
+.result .ref {
+  font-size: 12.5px;
+  color: var(--faint);
+  margin-bottom: 20px;
+}
+
+.result .ref b { color: var(--brand); }
+
+.mark { width: 74px; height: 74px; margin: 0 auto; }
+.mark svg { width: 100%; height: 100%; }
+.mark circle {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 230;
+  stroke-dashoffset: 230;
+  animation: draw 0.8s ease forwards;
+}
+.mark path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: draw 0.5s ease 0.45s forwards;
+}
+.mark.ok circle, .mark.ok path { stroke: var(--teal); }
+.mark.no circle, .mark.no path { stroke: #C4432B; }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.result-actions { display: grid; gap: 10px; margin-top: 8px; }
+
+.result-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  border: none;
+}
+
+.result-actions .btn-outline {
+  background: var(--surface);
+  color: var(--brand-deep);
+  border: 1.5px solid #D6E3F6;
+}
+
+.result-actions .btn-primary {
+  width: auto;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+  box-shadow: 0 6px 18px rgba(42, 92, 184, 0.3);
+}
+
+/* Review summary */
+#review .rv {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+#review .rv h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+#review .rv dl { margin: 0; display: grid; gap: 6px; }
+#review .rv dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); }
+#review .rv dd { margin: -4px 0 4px; font-size: 13.5px; color: var(--ink); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 80;
+  max-width: min(400px, 88vw);
+  padding: 12px 18px;
+  background: var(--navy);
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(23, 35, 58, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  text-align: center;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Subtle entrance animations ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .m-hero .m-eyebrow,
+  .m-hero h1,
+  .m-hero .m-lead,
+  .m-hero .m-cta-row,
+  .m-hero .m-proof {
+    animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .m-hero h1 { animation-delay: 0.06s; }
+  .m-hero .m-lead { animation-delay: 0.12s; }
+  .m-hero .m-cta-row { animation-delay: 0.18s; }
+  .m-hero .m-proof { animation-delay: 0.26s; }
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ---------- Larger phones / small tablets ---------- */
+@media (min-width: 430px) {
+  .m-hero { padding: 44px 26px 38px; }
+  .m-section { padding: 50px 26px; }
+  .m-logo img { width: 172px; height: 48px; }
+}
+
+@media (min-width: 650px) {
+  body { background: #E6E2D6; }
+  .mobile-site {
+    margin: 24px auto;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .m-header { border-radius: 24px 24px 0 0; }
+  .m-bottom { border-radius: 0 0 24px 24px; }
+}
+</style>
+</head>
+<body>
+<div class="mobile-site">
+
+  <!-- ========== HEADER ========== -->
+  <header class="m-header">
+    <a class="m-logo" href="#top" aria-label="MathRise Academy home">
+      <img src="assets/logo/mathrise-logo-horizontal.png" alt="MathRise Academy" width="172" height="48">
+    </a>
+    <a class="cta-header" data-interest="Book a free demo" href="#register">Free Demo</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ========== HERO ========== -->
+    <section class="m-hero">
+      <div class="m-eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        Live Online Mathematics · SSC Class 10 · Intermediate
+      </div>
+      <h1>Maths made clear.<br><span class="accent">Confidence built.</span></h1>
+      <p class="m-lead">Focused teaching that helps students understand concepts, practise with purpose and approach examinations with confidence.</p>
+      <div class="m-cta-row">
+        <a class="btn-primary" data-interest="Book a free demo" href="#register">
+          Book a Complimentary Demo <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn-secondary" href="#programs">Explore Our Programs</a>
+      </div>
+      <div class="m-proof">
+        <div class="m-proof-card">
+          <span class="val">8</span>
+          <span class="lbl">Students max</span>
+        </div>
+        <div class="m-proof-card">
+          <span class="val">Live</span>
+          <span class="lbl">Online classes</span>
+        </div>
+        <div class="m-proof-card">
+          <span class="val">✦</span>
+          <span class="lbl">Concept-first</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROGRAMS ========== -->
+    <section class="m-section" id="programs">
+      <div class="m-kicker">Our Learning Programs</div>
+      <h2>The right support for every learning goal.</h2>
+      <p class="intro">Choose structured examination preparation or build deeper mathematical understanding through focused, concept-first teaching.</p>
+      <div class="m-programs">
+        <article class="m-program">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div>
+            <h3>SSC Excellence</h3>
+            <p>Board preparation, revision, practice and examination confidence.</p>
+            <a class="link" data-program="SSC Excellence" data-interest="Enroll in a program" href="#register">Explore Program →</a>
+          </div>
+        </article>
+        <article class="m-program">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>
+          </div>
+          <div>
+            <h3>SSC Concept Builder</h3>
+            <p>Strong mathematical fundamentals and step-by-step problem solving.</p>
+            <a class="link" data-program="SSC Concept Builder" href="#register">Explore Program →</a>
+          </div>
+        </article>
+        <article class="m-program">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2z"/></svg>
+          </div>
+          <div>
+            <h3>Intermediate Achievers</h3>
+            <p>Topic-wise syllabus learning with regular practice.</p>
+            <a class="link" data-program="Intermediate Achievers" href="#register">Explore Program →</a>
+          </div>
+        </article>
+        <article class="m-program">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-7 4 14 3-10 2 3h6"/></svg>
+          </div>
+          <div>
+            <h3>Intermediate Concept Mastery</h3>
+            <p>Deeper reasoning, clarity and strong mathematical foundations.</p>
+            <a class="link" data-program="Intermediate Concept Mastery" href="#register">Explore Program →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== TEACHING APPROACH ========== -->
+    <section class="m-section alt" id="approach">
+      <div class="m-kicker">Our Teaching Approach</div>
+      <h2>Understand it. Practise it. Own it.</h2>
+      <p class="intro">A simple, connected learning process that turns confusion into confidence.</p>
+      <div class="m-teaching">
+        <div class="m-step">
+          <div class="num">01</div>
+          <div class="content">
+            <h3>Understand</h3>
+            <p>Understand the concept and why it works.</p>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="num">02</div>
+          <div class="content">
+            <h3>Learn</h3>
+            <p>Learn a clear method to solve questions.</p>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="num">03</div>
+          <div class="content">
+            <h3>Practise</h3>
+            <p>Practise with guidance and feedback.</p>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="num">04</div>
+          <div class="content">
+            <h3>Achieve</h3>
+            <p>Build confidence through independent problem solving.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ACHIEVEMENTS ========== -->
+    <section class="m-section" id="achievements">
+      <div class="m-kicker">Faculty Academic Excellence</div>
+      <h2>Strong foundations. Proven achievement.</h2>
+      <p class="intro">Academic distinction and a commitment to helping students learn mathematics with clarity.</p>
+      <div class="m-ranks">
+        <div class="m-rank">
+          <div class="big">7</div>
+          <h3>Intermediate<br>State Rank</h3>
+          <p>State-level academic achievement</p>
+        </div>
+        <div class="m-rank">
+          <div class="big">1st</div>
+          <h3>SSC Class 10<br>Mandal Rank</h3>
+          <p>Mandal First Rank</p>
+        </div>
+      </div>
+      <div class="m-assure">
+        <strong>Beyond ranks, focused on your child’s progress.</strong>
+        Concept clarity · Personal attention · Small live batches
+      </div>
+    </section>
+
+    <!-- ========== FREE DEMO ========== -->
+    <section class="m-demo" id="demo">
+      <h2>See how your child learns with us.</h2>
+      <p>Attend a complimentary demo class, experience our teaching and ask questions before deciding to enrol.</p>
+      <a class="btn-primary" data-interest="Book a free demo" href="#register">Book a Free Demo →</a>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="m-footer">
+    <span class="brand">MathRise Academy</span>
+    <span class="tagline">Understand. Practice. Achieve.</span><br>
+    SSC Class 10 · Intermediate 1st &amp; 2nd Year<br>
+    © 2026 MathRise Academy
+  </footer>
+
+</div>
+
+<!-- ========== STICKY BOTTOM CTA ========== -->
+<div class="m-bottom">
+  <a data-interest="Book a free demo" href="#register">Book a Complimentary Demo →</a>
+</div>
+
+<!-- ============================================================
+     REGISTRATION DIALOG — FULLY PRESERVED
+     All IDs, field names, data attributes and structure intact
+     ============================================================ -->
+<dialog class="reg" id="regDialog" aria-labelledby="regTitle">
+  <div class="reg-shell">
+    <header class="reg-head">
+      <img src="assets/logo/mathrise-logo-horizontal.png" alt="MathRise Academy" width="959" height="200">
+      <button type="button" class="reg-x" data-close aria-label="Close registration">×</button>
+      <p id="regTitle">Student Registration</p>
+    </header>
+    <div class="reg-progress" id="regProgress">
+      <p aria-live="polite">Step <b id="stepNo">1</b> of 5 · <span id="stepName"></span></p>
+      <div class="bar5" role="progressbar" aria-label="Registration progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i></i></div>
+    </div>
+    <form id="regForm" novalidate>
+      <div class="reg-body" id="regBody">
+        <p class="closed-note" id="closedNote" hidden>Online registration is not open yet. You can look through the steps, but nothing you enter will be sent.</p>
+
+        <!-- STEP 1 -->
+        <section class="rstep" data-n="1" hidden>
+          <h2 tabindex="-1">About the student</h2>
+          <p class="sub">Tell us who will be learning with us.</p>
+          <div class="field">
+            <label for="f-studentName">Student full name</label>
+            <input id="f-studentName" name="studentName" type="text" aria-describedby="e-studentName" autocomplete="off" maxlength="80">
+            <p class="err" id="e-studentName"></p>
+          </div>
+          <fieldset class="field" data-group="studentClass" aria-describedby="e-studentClass">
+            <legend>Current class</legend>
+            <div class="picks three">
+              <label class="pick"><input type="radio" name="studentClass" value="SSC Class 10"><span><b>SSC Class 10</b></span></label>
+              <label class="pick"><input type="radio" name="studentClass" value="Intermediate 1st Year"><span><b>Intermediate 1st Year</b></span></label>
+              <label class="pick"><input type="radio" name="studentClass" value="Intermediate 2nd Year"><span><b>Intermediate 2nd Year</b></span></label>
+            </div>
+            <p class="err" id="e-studentClass"></p>
+          </fieldset>
+          <div class="field">
+            <label for="f-school">School or college name <span class="opt">optional</span></label>
+            <input id="f-school" name="school" type="text" aria-describedby="e-school" maxlength="120">
+            <p class="err" id="e-school"></p>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="rstep" data-n="2" hidden>
+          <h2 tabindex="-1">Parent or guardian</h2>
+          <p class="sub">So that we can reach you about the demo or enrollment.</p>
+          <div class="field">
+            <label for="f-parentName">Parent or guardian name</label>
+            <input id="f-parentName" name="parentName" type="text" aria-describedby="e-parentName" autocomplete="name" maxlength="80">
+            <p class="err" id="e-parentName"></p>
+          </div>
+          <div class="field">
+            <label for="f-whatsapp">WhatsApp number</label>
+            <input id="f-whatsapp" name="whatsapp" type="tel" aria-describedby="e-whatsapp" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="10-digit mobile number">
+            <p class="err" id="e-whatsapp"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email address <span class="opt">optional</span></label>
+            <input id="f-email" name="email" type="email" aria-describedby="e-email" autocomplete="email" maxlength="120">
+            <p class="err" id="e-email"></p>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="rstep" data-n="3" hidden>
+          <h2 tabindex="-1">Choose a program</h2>
+          <p class="sub">Pick the one that fits, or ask us to help.</p>
+          <p class="preset" id="preset" hidden></p>
+          <fieldset class="field" data-group="program" aria-describedby="e-program">
+            <legend>Program</legend>
+            <div class="picks two">
+              <label class="pick"><input type="radio" name="program" value="SSC Excellence"><span><b>SSC Excellence</b><small>SSC · Class 10</small></span></label>
+              <label class="pick"><input type="radio" name="program" value="SSC Concept Builder"><span><b>SSC Concept Builder</b><small>SSC · Class 10</small></span></label>
+              <label class="pick"><input type="radio" name="program" value="Intermediate Achievers"><span><b>Intermediate Achievers</b><small>Intermediate · 1st and 2nd Year</small></span></label>
+              <label class="pick"><input type="radio" name="program" value="Intermediate Concept Mastery"><span><b>Intermediate Concept Mastery</b><small>Intermediate · 1st and 2nd Year</small></span></label>
+              <label class="pick"><input type="radio" name="program" value="Not sure — help me choose"><span><b>Not sure — help me choose</b><small>We will suggest one</small></span></label>
+            </div>
+            <p class="err" id="e-program"></p>
+          </fieldset>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="rstep" data-n="4" hidden>
+          <h2 tabindex="-1">Learning preferences</h2>
+          <p class="sub">Help us prepare for your first conversation.</p>
+          <fieldset class="field" data-group="interest" aria-describedby="e-interest">
+            <legend>I am interested in</legend>
+            <div class="picks two">
+              <label class="pick"><input type="radio" name="interest" value="Book a free demo"><span><b>Book a free demo</b><small>Attend a class before deciding</small></span></label>
+              <label class="pick"><input type="radio" name="interest" value="Enroll in a program"><span><b>Enroll in a program</b><small>Join a batch</small></span></label>
+            </div>
+            <p class="err" id="e-interest"></p>
+          </fieldset>
+          <fieldset class="field" data-group="timing" aria-describedby="e-timing">
+            <legend>Preferred batch timing</legend>
+            <div class="picks four">
+              <label class="pick"><input type="radio" name="timing" value="Morning"><span><b>Morning</b></span></label>
+              <label class="pick"><input type="radio" name="timing" value="Afternoon"><span><b>Afternoon</b></span></label>
+              <label class="pick"><input type="radio" name="timing" value="Evening"><span><b>Evening</b></span></label>
+              <label class="pick"><input type="radio" name="timing" value="Flexible"><span><b>Flexible</b></span></label>
+            </div>
+            <p class="err" id="e-timing"></p>
+          </fieldset>
+          <div class="field">
+            <label for="f-goals">Learning goals or concerns <span class="opt">optional</span></label>
+            <textarea id="f-goals" name="goals" rows="3" maxlength="600"></textarea>
+          </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="rstep" data-n="5" hidden>
+          <h2 tabindex="-1">Review and submit</h2>
+          <p class="sub">Please check the details. You can edit any section.</p>
+          <div id="review"></div>
+          <div class="field" data-group="consent">
+            <label class="consent">
+              <input type="checkbox" name="consent" aria-describedby="e-consent">
+              <span>I am the student’s parent or guardian, or have their permission, and I agree to be contacted by MathRise Academy about this registration.</span>
+            </label>
+            <p class="err" id="e-consent"></p>
+          </div>
+        </section>
+
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+      </div>
+      <footer class="reg-foot">
+        <button type="button" class="btn btn-outline" id="back">Back</button>
+        <button type="submit" class="btn btn-primary" id="next">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="lbl">Continue</span>
+        </button>
+      </footer>
+    </form>
+
+    <!-- Success state -->
+    <div class="result" id="success" hidden>
+      <div class="mark ok" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 22-23"/></svg>
+      </div>
+      <h2 tabindex="-1">Registration received</h2>
+      <p id="successText"></p>
+      <p class="ref">Reference <b id="ref"></b></p>
+      <div class="result-actions">
+        <a class="btn btn-outline" data-contact="community" data-label="Join the Learning Community" href="#contact">Join the Learning Community</a>
+        <button type="button" class="btn btn-primary" data-close>Done</button>
+      </div>
+    </div>
+
+    <!-- Failure state -->
+    <div class="result" id="failure" hidden>
+      <div class="mark no" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="M40 23v22M40 56v1"/></svg>
+      </div>
+      <h2 tabindex="-1">We could not confirm your registration</h2>
+      <p id="failText"></p>
+      <p>Your details are still here.</p>
+      <div class="result-actions">
+        <a class="btn btn-outline" data-contact="whatsapp" data-label="Message on WhatsApp" href="#contact">Message on WhatsApp</a>
+        <button type="button" class="btn btn-outline" id="toReview">Review details</button>
+        <button type="button" class="btn btn-primary" id="retry">Try again</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+<script src="js/register.js?v=2"></script>
+</body>
+</html>

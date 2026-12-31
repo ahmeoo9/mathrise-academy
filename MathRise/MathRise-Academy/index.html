@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathRise Academy</title>
+
+  <script>
+    (function () {
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+      if (isMobile) {
+        window.location.replace("mobile.html");
+      } else {
+        window.location.replace("desktop.html");
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <p>Loading MathRise Academy...</p>
+  <noscript>
+    <p>
+      <a href="desktop.html">Open Desktop Website</a>
+      |
+      <a href="mobile.html">Open Mobile Website</a>
+    </p>
+  </noscript>
+</body>
+</html>
